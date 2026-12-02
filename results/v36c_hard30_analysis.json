@@ -1,0 +1,58 @@
+{
+  "role": "v36c_frozen_hard30_reanalysis",
+  "all": {
+    "oracle": {
+      "n": 30,
+      "baseline_exact": 5,
+      "v36c_exact": 6,
+      "paired_gains": 2,
+      "paired_losses": 1,
+      "baseline_edit_f1": 0.5931563806563805,
+      "v36c_edit_f1": 0.6277083206185374,
+      "changed_outputs": 16
+    },
+    "predicted": {
+      "n": 30,
+      "baseline_exact": 3,
+      "v36c_exact": 2,
+      "paired_gains": 0,
+      "paired_losses": 1,
+      "baseline_edit_f1": 0.37033050283050284,
+      "v36c_edit_f1": 0.4319091858720342,
+      "changed_outputs": 19
+    }
+  },
+  "transfer8": {
+    "oracle": {
+      "n": 8,
+      "baseline_exact": 1,
+      "v36c_exact": 1,
+      "paired_gains": 0,
+      "paired_losses": 0,
+      "baseline_edit_f1": 0.7769157925407926,
+      "v36c_edit_f1": 0.7682705581312392,
+      "changed_outputs": 3
+    },
+    "predicted": {
+      "n": 8,
+      "baseline_exact": 1,
+      "v36c_exact": 1,
+      "paired_gains": 0,
+      "paired_losses": 0,
+      "baseline_edit_f1": 0.679891983016983,
+      "v36c_edit_f1": 0.7563657962264774,
+      "changed_outputs": 4
+    }
+  },
+  "transfer_ids": [
+    1404167,
+    8561226,
+    38690379,
+    46371868,
+    55442181,
+    56219186,
+    59627108,
+    61431544
+  ],
+  "warning": "Silver exact and edit F1 are not factual support or semantic success."
+}

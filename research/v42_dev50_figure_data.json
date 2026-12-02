@@ -1,0 +1,39 @@
+{
+  "cohort": "official FRUIT train shard 9, fixed first 50 silver development articles",
+  "source_notes": [
+    "research/v42_context1500_paired_audit.md",
+    "research/v42_step1500_vs3000_audit.md"
+  ],
+  "conditions": [
+    {
+      "label": "Step 1500, 1024 tokens",
+      "step": 1500,
+      "max_input_tokens": 1024,
+      "rouge1": 29.212349581417158,
+      "rouge2": 23.67060398922247,
+      "rougeLsum": 27.579561963763023,
+      "exact_count": 2,
+      "input_too_long": 11
+    },
+    {
+      "label": "Step 1500, 1536 tokens",
+      "step": 1500,
+      "max_input_tokens": 1536,
+      "rouge1": 37.872592585236156,
+      "rouge2": 29.555097315091928,
+      "rougeLsum": 35.04214329285011,
+      "exact_count": 2,
+      "input_too_long": 0
+    },
+    {
+      "label": "Step 3000, 1536 tokens",
+      "step": 3000,
+      "max_input_tokens": 1536,
+      "rouge1": 40.75436349309818,
+      "rouge2": 31.857474526587126,
+      "rougeLsum": 38.59603845005585,
+      "exact_count": 3,
+      "input_too_long": 0
+    }
+  ]
+}

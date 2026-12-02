@@ -1,0 +1,131 @@
+{
+  "role": "seen_v9_offline_failure_audit",
+  "n": 20,
+  "counts": {
+    "gold_location_in_candidates": 9,
+    "gold_reference_and_location_in_candidates": 9,
+    "copyable_gold_at_gold_location": 5,
+    "gold_phrase_among_raw_valid": 2,
+    "v2_forced_exact": 5,
+    "v9_raw_exact": 1,
+    "single_bare_marker": 50,
+    "repaired_valid": 43,
+    "repaired_phrase_gold": 0,
+    "repaired_phrase_gold_at_gold_location": 0
+  },
+  "sample_repaired": [
+    {
+      "id": 30245101,
+      "gold": "centralized unit",
+      "gold_location_available": false,
+      "repaired": [
+        {
+          "phrase": "Partnerships UK",
+          "value": "Partnerships UK"
+        },
+        {
+          "phrase": "Partnerships UK",
+          "value": "Partnerships UK"
+        }
+      ]
+    },
+    {
+      "id": 49913512,
+      "gold": "for Al-Tai as a winger for",
+      "gold_location_available": false,
+      "repaired": [
+        {
+          "phrase": "Al-Tai",
+          "value": "Al-Tai"
+        },
+        {
+          "phrase": "Al-Tai",
+          "value": "Al-Tai"
+        }
+      ]
+    },
+    {
+      "id": 53665488,
+      "gold": "Mechelen",
+      "gold_location_available": true,
+      "repaired": [
+        {
+          "phrase": "Bornem Abbey-Brussels",
+          "value": "Bornem Abbey"
+        },
+        {
+          "phrase": "Bornem Abbey",
+          "value": "Bornem Abbey"
+        }
+      ]
+    },
+    {
+      "id": 2898694,
+      "gold": "of",
+      "gold_location_available": false,
+      "repaired": [
+        {
+          "phrase": "second novel Dad_",
+          "value": "Dad_"
+        },
+        {
+          "phrase": "second novel Dad_",
+          "value": "Dad_"
+        }
+      ]
+    },
+    {
+      "id": 36222194,
+      "gold": "Nanjing Monkey Kings of the Chinese Basketball Association",
+      "gold_location_available": true,
+      "repaired": [
+        {
+          "phrase": "for the 2011 of the VTB United League",
+          "value": "2011"
+        }
+      ]
+    },
+    {
+      "id": 31276607,
+      "gold": "Nashville SC of Major League Soccer",
+      "gold_location_available": true,
+      "repaired": [
+        {
+          "phrase": "Ian Ayre",
+          "value": "Ian Ayre"
+        },
+        {
+          "phrase": "Ian Ayre",
+          "value": "Ian Ayre"
+        }
+      ]
+    },
+    {
+      "id": 49625783,
+      "gold": "București against Dinamo București",
+      "gold_location_available": true,
+      "repaired": [
+        {
+          "phrase": "Kispesti Honvéd",
+          "value": "Kispesti Honvéd"
+        }
+      ]
+    },
+    {
+      "id": 57877408,
+      "gold": "Australian club Frankston Pines",
+      "gold_location_available": true,
+      "repaired": [
+        {
+          "phrase": "Frankston Pines.",
+          "value": "Frankston Pines."
+        },
+        {
+          "phrase": "Frankston Pines.",
+          "value": "Frankston Pines."
+        }
+      ]
+    }
+  ],
+  "warning": "Previously inspected silver development rows."
+}

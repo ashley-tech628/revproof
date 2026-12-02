@@ -1,0 +1,55 @@
+{
+  "role": "seen_v11_saved_output_boundary_space_recheck",
+  "n": 20,
+  "affected_candidates": 14,
+  "v11_exact_before": 3,
+  "conditions": {
+    "v2_forced": {
+      "n": 20,
+      "full_exact": 5,
+      "replacement_exact": 5,
+      "changed": 20,
+      "mean_replacement_lcs_f1": 0.8062986307211583,
+      "mean_edit_content_f1": 0.5601190476190476
+    },
+    "v2_gated": {
+      "n": 20,
+      "full_exact": 5,
+      "replacement_exact": 5,
+      "changed": 14,
+      "mean_replacement_lcs_f1": 0.8557290902663954,
+      "mean_edit_content_f1": 0.4809523809523809
+    },
+    "v11_forced": {
+      "n": 20,
+      "full_exact": 4,
+      "replacement_exact": 4,
+      "changed": 15,
+      "mean_replacement_lcs_f1": 0.8873170474762049,
+      "mean_edit_content_f1": 0.47397546897546894
+    },
+    "v11_gated": {
+      "n": 20,
+      "full_exact": 4,
+      "replacement_exact": 4,
+      "changed": 12,
+      "mean_replacement_lcs_f1": 0.8942014558522875,
+      "mean_edit_content_f1": 0.42873737373737375
+    }
+  },
+  "candidate_exact_upper_bound": 4,
+  "relaxed_silver_review_hints": {
+    "v2_forced": {
+      "normalized_exact": 5,
+      "high_overlap_review_candidate": 5
+    },
+    "v11_forced": {
+      "normalized_exact": 4,
+      "high_overlap_review_candidate": 4
+    }
+  },
+  "candidate_rejections": {
+    "unchanged_phrase": 65
+  },
+  "warning": "Recomputed from saved outputs; semantic success still needs human review."
+}

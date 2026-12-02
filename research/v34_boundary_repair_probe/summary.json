@@ -1,0 +1,7 @@
+{
+  "base_exact": 44,
+  "repaired_union_exact": 44,
+  "repair_variants": 12,
+  "new_exact": 0,
+  "warning": "Posthoc silver candidate union, not achieved selected accuracy."
+}

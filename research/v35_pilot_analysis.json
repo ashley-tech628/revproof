@@ -1,0 +1,66 @@
+{
+  "role": "v35_review_bundle_mechanical_audit",
+  "archive_sha256": "40d9ad211c9d3d59051dbdd7d9713334ae8b07ad1cf28240bc1a972b41ed8f44",
+  "n": 30,
+  "ids": [
+    1404167,
+    25121973,
+    38690379,
+    2700693,
+    48323314,
+    3031782,
+    15496245,
+    48640861,
+    401840,
+    42757443,
+    8561226,
+    12730274,
+    2944753,
+    59627108,
+    61431544,
+    55442181,
+    13273046,
+    10352532,
+    52324271,
+    56219186,
+    4615612,
+    59916718,
+    16981901,
+    7509120,
+    46371868,
+    3676361,
+    31121374,
+    15143642,
+    1354151,
+    54506321
+  ],
+  "conditions": {
+    "oracle": {
+      "baseline_exact": 5,
+      "new_exact": 5,
+      "paired_gains": 1,
+      "paired_losses": 1,
+      "changed_sentences": 13
+    },
+    "predicted": {
+      "baseline_exact": 3,
+      "new_exact": 2,
+      "paired_gains": 0,
+      "paired_losses": 1,
+      "changed_sentences": 13
+    }
+  },
+  "training_sample": {
+    "n": 50,
+    "articles_with_cited_table": 21,
+    "articles_with_aligned_cited_row": 16,
+    "evidence_item_alignment_statuses": {
+      "ragged_columns": 4,
+      "aligned": 21,
+      "not_table": 47,
+      "unmarked_first_cell": 2,
+      "missing_header": 2
+    }
+  },
+  "warning": "Mechanical counts only. Table alignment is not relation correctness; silver exactness is not semantic or factual support."
+}

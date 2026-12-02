@@ -1,0 +1,54 @@
+{
+  "role": "offline_v8_pilot1000_parser_recheck",
+  "source_archive_sha256": "51d2c770d2dca848e7caeb12972062c29326f2a95aa96d4d93afafb146796938",
+  "n": 20,
+  "fixed_verified": {
+    "full_exact": 3,
+    "changed": 14,
+    "mean_edit_content_f1": 0.32847725374041165
+  },
+  "parser_counts": {
+    "valid": 14,
+    "invalid_copy_order": 1,
+    "invalid_evidence_reference": 5
+  },
+  "invalid_rows": [
+    {
+      "id": 8170373,
+      "reason": "invalid_copy_order"
+    },
+    {
+      "id": 28645469,
+      "reason": "invalid_evidence_reference"
+    },
+    {
+      "id": 1513973,
+      "reason": "invalid_evidence_reference"
+    },
+    {
+      "id": 178038,
+      "reason": "invalid_evidence_reference"
+    },
+    {
+      "id": 5118975,
+      "reason": "invalid_evidence_reference"
+    },
+    {
+      "id": 237122,
+      "reason": "invalid_evidence_reference"
+    }
+  ],
+  "rows_copying_silver_replaced_source_sentence": [
+    8484637,
+    29601092,
+    8170373,
+    28645469,
+    1513973,
+    42512625,
+    178038,
+    41302581,
+    5118975,
+    237122
+  ],
+  "warning": "Previously inspected silver examples; mechanical validity is not factual support."
+}

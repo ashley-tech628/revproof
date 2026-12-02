@@ -1,0 +1,49 @@
+{
+  "n": 30,
+  "reported": {
+    "role": "v34_frozen_first_pass_recheck_pilot",
+    "frozen_rows_1_based": [
+      101,
+      130
+    ],
+    "n": 30,
+    "baseline_exact": 3,
+    "recheck_exact": 3,
+    "paired_gains": 0,
+    "paired_losses": 0,
+    "union_exact": 3,
+    "output_changed": 3,
+    "mean_edit_f1": {
+      "baseline": 0.37033050283050284,
+      "recheck": 0.3556118881118881
+    },
+    "statuses": {
+      "valid": 29,
+      "input_too_long": 1
+    },
+    "warning": "Frozen development silver labels; union is a posthoc upper bound, not selected accuracy or factual support."
+  },
+  "corrected_fallback": {
+    "exact": 3,
+    "changed": 2,
+    "mean_edit_f1": 0.3737937062937063,
+    "baseline_mean_edit_f1": 0.37033050283050284
+  },
+  "retrospective_single_reviewer": {
+    "baseline_complete_no": 22,
+    "recheck_complete_no": 22,
+    "baseline_primary_yes": 9,
+    "recheck_primary_yes": 9,
+    "baseline_primary_no": 18,
+    "recheck_primary_no": 18,
+    "noncited_evidence_on_target_sentence": 4,
+    "wrong_sentence": 8,
+    "baseline_complete_yes": 7,
+    "recheck_complete_yes": 7,
+    "baseline_primary_unclear": 3,
+    "recheck_primary_unclear": 3,
+    "baseline_complete_unclear": 1,
+    "recheck_complete_unclear": 1
+  },
+  "warning": "Semantic labels are retrospective single-reviewer judgments with unclear cases. Not an independent or factual-support benchmark."
+}
