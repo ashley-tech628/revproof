@@ -7,7 +7,7 @@ Run on DataHub from `~/revproof` after uploading `revproof_focused_v13.zip` to `
 ```bash
 cd ~/revproof
 unzip -o ~/revproof_focused_v13.zip -d ~/revproof
-.venv_blackwell/bin/python -m unittest test_focused_v13 test_qwen14_span test_qwen14_oracle -q
+.venv_blackwell/bin/python -m unittest tests.test_focused_v13 tests.test_qwen14_span tests.test_qwen14_oracle -q
 test -s runs/sentence_selector_v4/oof_predictions.jsonl
 test -s runs/sentence_selector_v4/protocol.json
 test -s runs/span_v2_next100/predictions.jsonl

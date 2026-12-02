@@ -71,7 +71,7 @@ def main():
     requirements = "transformers==4.57.6\naccelerate==1.15.0\npeft>=0.17,<0.19\nbitsandbytes>=0.47,<0.49\n"
     bundle = OUT / "revproof_focused_v17_colab_ready.zip"
     with ZipFile(bundle, "w", ZIP_DEFLATED) as archive:
-        for path in sorted(ROOT.glob("*.py")) + sorted((ROOT / "span_editor").glob("*.py")):
+        for path in sorted(ROOT.glob("*.py")) + sorted((ROOT / "span_editor").glob("*.py")) + sorted((ROOT / "tests").glob("*.py")) + sorted((ROOT / "experiments").glob("*.py")):
             archive.write(path, "revproof/" + path.relative_to(ROOT).as_posix())
         archive.writestr("revproof/requirements-colab-v17.txt", requirements)
         archive.writestr("revproof/data/fruit/v17_input_manifest.json",
@@ -159,7 +159,7 @@ print(Path('runs/focused_v17_trained_seen20/summary.json').read_text())
                          "subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '-r',\n"
                          "                'requirements-colab-v17.txt'], check=True)\n"
                          "subprocess.run([sys.executable, '-m', 'unittest',\n"
-                         "                'test_focused_v17', 'test_locator_v16', '-q'], check=True)\n"),
+                         "                'tests.test_focused_v17', 'tests.test_locator_v16', '-q'], check=True)\n"),
                     cell(helper), cell(base_eval), cell(run), cell(trained_eval),
                     cell("import tarfile\n"
                          "from google.colab import files\n"

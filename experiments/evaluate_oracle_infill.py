@@ -8,7 +8,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from evaluate_sparse_editor import load_model
+from experiments.evaluate_sparse_editor import load_model
 from revproof_data import check_candidate, read_records
 from sparse_edit import gold_script, oracle_infill_prompt
 

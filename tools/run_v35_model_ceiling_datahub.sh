@@ -17,7 +17,7 @@ for file in data/fruit/span_v2/span_dev_v2.jsonl \
             "$adapter/adapter_model.safetensors"; do
   test -s "$file" || { echo "Missing $file" >&2; exit 2; }
 done
-"$py" -m unittest test_v35_model_ceiling -q
+"$py" -m unittest tests.test_v35_model_ceiling -q
 args=(
   --data data/fruit/span_v2/span_dev_v2.jsonl
   --split research/v25_frozen_development_split.json

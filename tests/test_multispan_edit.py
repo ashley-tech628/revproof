@@ -3,14 +3,14 @@ import unittest
 from pathlib import Path
 
 from multispan_edit import apply_plan, gold_plan, validate_grounded_record
-from prepare_coedit import convert_row
-from prepare_codocbench import convert_row as convert_codocbench
+from experiments.prepare_coedit import convert_row
+from experiments.prepare_codocbench import convert_row as convert_codocbench
 from revproof_data import read_records
 
 
 class MultiSpanTest(unittest.TestCase):
     def test_all_existing_real_revisions_roundtrip(self):
-        rows = read_records(Path(__file__).parent / "data" / "real_v2.jsonl")
+        rows = read_records(Path(__file__).resolve().parents[1] / "data" / "real_v2.jsonl")
         self.assertEqual(len(rows), 30)
         for row in rows:
             with self.subTest(row=row["id"]):

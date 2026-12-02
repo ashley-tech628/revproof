@@ -74,7 +74,7 @@ adequate disk; switching the model to 4-bit does not solve download quota.
 cd ~/revproof
 unzip -o ~/revproof_fruit_pilot.zip
 .venv_blackwell/bin/python -m pip install tfrecord
-.venv_blackwell/bin/python -m unittest discover -p 'test_*.py' -q
+.venv_blackwell/bin/python -m unittest discover -s tests -t . -p 'test_*.py' -q
 mkdir -p data/fruit
 curl -L --fail --silent --show-error 'https://storage.googleapis.com/gresearch/FRUIT/dataset/train/article_pairs.update.diff.all.text.reference.tfrecords-00000-of-00010' -o data/fruit/article_pairs.update.diff.all.text.reference.tfrecords-00000-of-00010
 curl -L --fail --silent --show-error 'https://storage.googleapis.com/gresearch/FRUIT/dataset/train/article_pairs.update.diff.all.text.reference.tfrecords-00009-of-00010' -o data/fruit/article_pairs.update.diff.all.text.reference.tfrecords-00009-of-00010
@@ -96,7 +96,7 @@ and disk. If the model fails to fit or train on the 24GB MIG, stop and inspect
 memory/version errors before changing methods.
 
 ```bash
-.venv_blackwell/bin/python train_fruit_editor.py --train data/fruit/train_00000.jsonl --dev data/fruit/dev_00009.jsonl --positive-control --max-steps 120 --output runs/fruit_t5xl_control
+.venv_blackwell/bin/python -m experiments.train_fruit_editor --train data/fruit/train_00000.jsonl --dev data/fruit/dev_00009.jsonl --positive-control --max-steps 120 --output runs/fruit_t5xl_control
 ```
 
 After inspecting its `dev_summary.json` and predictions, run the frozen pilot.
@@ -105,7 +105,7 @@ The hash-based development subsample is deterministic. Checkpoints save every
 score an untouched test result.
 
 ```bash
-.venv_blackwell/bin/python train_fruit_editor.py --train data/fruit/train_00000.jsonl --dev data/fruit/dev_00009.jsonl --max-train-rows 10000 --max-dev-rows 200 --max-steps 2500 --output runs/fruit_t5xl_2500
+.venv_blackwell/bin/python -m experiments.train_fruit_editor --train data/fruit/train_00000.jsonl --dev data/fruit/dev_00009.jsonl --max-train-rows 10000 --max-dev-rows 200 --max-steps 2500 --output runs/fruit_t5xl_2500
 ```
 
 To resume after interruption, pass `--resume runs/fruit_t5xl_2500/checkpoints/checkpoint-N`

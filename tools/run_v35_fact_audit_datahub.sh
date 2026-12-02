@@ -10,7 +10,7 @@ for file in data/fruit/span_v2/span_train_v2.jsonl \
             runs/span_v2_next100/predictions.jsonl; do
   test -s "$file" || { echo "Missing $file" >&2; exit 2; }
 done
-"$py" -m unittest test_v35_fact_plan -q
+"$py" -m unittest tests.test_v35_fact_plan -q
 "$py" -u -m span_editor.audit_fact_plan_v35 \
   --v2-train data/fruit/span_v2/span_train_v2.jsonl \
   --v10-train data/fruit/sentence_v10/train.jsonl \

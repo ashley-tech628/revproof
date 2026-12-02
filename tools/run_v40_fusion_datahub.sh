@@ -21,7 +21,7 @@ train_out=runs/v40_real_train_pool
 frozen_out=runs/v40_frozen30
 ranker=runs/v40_real_ranker
 
-"$py" -m unittest test_fusion_v40 -q
+"$py" -m unittest tests.test_fusion_v40 -q
 case "$stage" in
   pilot|collect)
     test "$limit" -ge 1 && test "$limit" -le 500

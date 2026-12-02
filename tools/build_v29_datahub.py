@@ -10,7 +10,8 @@ FILES = [
     "span_editor/train_t5gemma_v29.py",
     "span_editor/evaluate_t5gemma_v29.py",
     "span_editor/fusion_v27.py",
-    "test_t5gemma_v29.py",
+    "tests/__init__.py",
+    "tests/test_t5gemma_v29.py",
     "tools/run_v29_t5gemma_datahub.sh",
     "research/v29_t5gemma_pilot.md",
 ]

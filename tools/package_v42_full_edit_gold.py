@@ -13,7 +13,8 @@ FILES = [
     "span_editor/score_gold_v42.py",
     "span_editor/local_expert_v42.py",
     "span_editor/fuse_experts_v42.py",
-    "test_full_edit_v42.py",
+    "tests/__init__.py",
+    "tests/test_full_edit_v42.py",
     "tools/run_v42_official_gold_datahub.sh",
     "research/v41_to_v42_full_edit_gold_benchmark.md",
 ]

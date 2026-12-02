@@ -11,7 +11,8 @@ FILES = (
     "span_editor/relation_gate_v36.py",
     "span_editor/collect_fusion_v40.py",
     "span_editor/rank_fusion_v40.py",
-    "test_fusion_v40.py",
+    "tests/__init__.py",
+    "tests/test_fusion_v40.py",
     "tools/run_v40_fusion_datahub.sh",
     "research/v40_fusion_pilot.md",
 )

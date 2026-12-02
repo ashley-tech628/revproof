@@ -30,7 +30,7 @@ existing `.venv_blackwell`, official `data/fruit/train_00000.jsonl` through
 cd ~/revproof
 unzip -o ~/revproof_sentence_editor_v4.zip -d ~/revproof
 test -x .venv_blackwell/bin/python
-.venv_blackwell/bin/python -m unittest test_span_editor_v4.py -v
+.venv_blackwell/bin/python -m unittest tests.test_span_editor_v4 -v
 nvidia-smi
 df -h . /tmp
 test -s data/fruit/train_00000.jsonl
@@ -157,7 +157,7 @@ pilot. Run:
 ```bash
 cd ~/revproof
 unzip -o ~/revproof_sentence_editor_v4_fast_probe.zip -d ~/revproof
-.venv_blackwell/bin/python -m unittest test_span_editor_v4.py -q
+.venv_blackwell/bin/python -m unittest tests.test_span_editor_v4 -q
 test -s runs/sentence_updater_v4/checkpoints/checkpoint-1000/adapter_config.json
 test -s runs/sentence_updater_v4/checkpoints/checkpoint-1000/adapter_model.safetensors
 test -s runs/sentence_updater_v4/checkpoints/checkpoint-1000/trainer_state.json

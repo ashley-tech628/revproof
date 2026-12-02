@@ -36,7 +36,7 @@ if ! test -s "$backup"; then
     fi
 fi
 
-"$py" -m unittest test_ranker_v22 test_ranker_v23 -q
+"$py" -m unittest tests.test_ranker_v22 tests.test_ranker_v23 -q
 
 args=(
     --v2-train data/fruit/span_v2/span_train_v2.jsonl

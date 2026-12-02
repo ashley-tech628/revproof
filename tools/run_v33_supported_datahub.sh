@@ -21,7 +21,7 @@ for file in data/fruit/span_v2/span_train_v2.jsonl \
             "$base/adapter_config.json"; do
   test -s "$file" || { echo "Missing $file" >&2; exit 2; }
 done
-"$py" -m unittest test_supported_v33 -q
+"$py" -m unittest tests.test_supported_v33 -q
 
 train_args=(
   --v2-train data/fruit/span_v2/span_train_v2.jsonl

@@ -8,7 +8,8 @@ out = root.parent / "revproof_v29b_eos_repair.zip"
 with ZipFile(out, "w", ZIP_DEFLATED) as archive:
     for name in ("span_editor/train_t5gemma_v29b.py",
                  "span_editor/evaluate_t5gemma_v29.py",
-                 "test_t5gemma_v29b.py",
+                 "tests/__init__.py",
+    "tests/test_t5gemma_v29b.py",
                  "tools/run_v29b_eos_repair_datahub.sh"):
         archive.write(root / name, arcname=name)
 print(out)

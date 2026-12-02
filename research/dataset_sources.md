@@ -18,13 +18,13 @@ Verified against the dataset publishers' pages on 2026-11-06. These sources serv
 Run CoEdIT conversion only when ready to store its rows (it streams the public training split; no validation/test rows are used):
 
 ```bash
-python prepare_coedit.py --output data/external/coedit_train.jsonl
+python -m experiments.prepare_coedit --output data/external/coedit_train.jsonl
 ```
 
 For CoDocBench, obtain the publisher's repository and convert **only its train file**:
 
 ```bash
-python prepare_codocbench.py --input /path/to/codocbench/dataset/train.jsonl --output data/external/codocbench_train_silver.jsonl
+python -m experiments.prepare_codocbench --input /path/to/codocbench/dataset/train.jsonl --output data/external/codocbench_train_silver.jsonl
 ```
 
 Do not train the grounded model on that silver file until evidence support and the source projects' terms have been checked. FRUIT's official instructions use `gsutil cp -R gs://gresearch/FRUIT/dataset ...`; processed records are TFRecords, raw records JSONL. A FRUIT adapter should be written after inspecting an actual downloaded shard and should preserve the publisher's train/dev/gold split. This avoids guessing its raw schema.

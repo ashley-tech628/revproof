@@ -19,7 +19,7 @@ Upload `revproof_locator_v16.zip` to your DataHub home directory, then run:
 ```bash
 cd ~/revproof
 unzip -o ~/revproof_locator_v16.zip -d ~/revproof
-.venv_blackwell/bin/python -m unittest test_locator_v16 test_span_editor_v2 test_v2_augmentation -q
+.venv_blackwell/bin/python -m unittest tests.test_locator_v16 tests.test_span_editor_v2 tests.test_v2_augmentation -q
 
 set -o pipefail
 export HF_HOME=/tmp/revproof_qwen_cache

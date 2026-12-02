@@ -12,7 +12,8 @@ FILES = (
     "span_editor/focused_v19.py",
     "span_editor/train_model_swap_v20.py",
     "span_editor/evaluate_focused_v17.py",
-    "test_focused_v19.py",
+    "tests/__init__.py",
+    "tests/test_focused_v19.py",
     "tools/run_v20_model_datahub.sh",
     "research/v20_parallel_model_decision.md",
 )

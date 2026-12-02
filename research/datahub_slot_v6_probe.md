@@ -15,7 +15,7 @@ not predictive accuracy. It reads **training data only** and uses no GPU.
 ```bash
 cd ~/revproof
 unzip -o ~/revproof_slot_v6_probe.zip -d ~/revproof
-.venv_blackwell/bin/python -m unittest test_span_editor_v4 -q
+.venv_blackwell/bin/python -m unittest tests.test_span_editor_v4 -q
 .venv_blackwell/bin/python -u -m span_editor.probe_slot_v6 \
   --train data/fruit/sentence_v4/train.jsonl \
   --max-train-rows 12000 \

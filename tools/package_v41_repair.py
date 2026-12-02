@@ -12,7 +12,8 @@ FILES = (
     "span_editor/focused_sentence_v36.py",
     "span_editor/table_alignment_v36.py",
     "span_editor/relation_gate_v36.py",
-    "test_repair_v41.py",
+    "tests/__init__.py",
+    "tests/test_repair_v41.py",
     "tools/run_v41_repair_datahub.sh",
     "research/v41_real_draft_repair.md",
 )

@@ -22,7 +22,7 @@ for file in "$py" "$data" "$split" "$seen" "$qwen" \
   "$selector/config.json" "$v2/config.json"; do
     test -s "$file" || { echo "Missing required file: $file" >&2; exit 2; }
 done
-"$py" -m unittest test_multiloc_v38 -q
+"$py" -m unittest tests.test_multiloc_v38 -q
 
 args=(
   --data "$data" --split "$split" --inspected-predictions "$seen"

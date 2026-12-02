@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from run_sparse_pilot import run
+from experiments.run_sparse_pilot import run
 
 
 def main():
@@ -24,7 +24,7 @@ def main():
     args = ap.parse_args()
     model_name = args.model or ("google/flan-t5-large" if args.backend == "seq2seq"
                                 else "Qwen/Qwen2.5-1.5B-Instruct")
-    root = Path(__file__).parent
+    root = Path(__file__).resolve().parents[1]
     data = (root / args.data).resolve()
     output = (root / args.output).resolve()
     output.mkdir(parents=True, exist_ok=True)

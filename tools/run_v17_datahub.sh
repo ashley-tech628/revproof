@@ -49,7 +49,7 @@ print("Silver cited-reference surface support, first 100:", support)
 print("Libraries:", torch.__version__, transformers.__version__, peft.__version__)
 PY
 
-"$py" -m unittest test_focused_v17 test_locator_v16 -q
+"$py" -m unittest tests.test_focused_v17 tests.test_locator_v16 -q
 mkdir -p runs
 
 if test -s "$out/adapter/adapter_config.json"; then

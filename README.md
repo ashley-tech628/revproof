@@ -136,6 +136,9 @@ The strongest architectural hypothesis is a **relation-aware generator and verif
 | [`research/`](research/) | Protocols, held-out audits, version decisions, and negative results |
 | [`results/`](results/) | Small archived diagnostics; weights and raw FRUIT data are excluded |
 | [`tools/`](tools/) | DataHub experiment orchestration and figure generation |
+| [`tests/`](tests/) | Regression tests for the editors, evaluators, and experiment stages |
+| [`experiments/`](experiments/) | Earlier baseline and pilot entry points, retained for reproducibility |
+| [`docs/runbooks/`](docs/runbooks/) | Historical DataHub and Colab runbooks |
 
 Raw FRUIT data, model weights, and runtime checkpoints are deliberately not committed. The [research index](research/README.md) and [results index](results/README.md) link to underlying decisions and archived analyses. This is a research repository, not a production fact-checking system.
 

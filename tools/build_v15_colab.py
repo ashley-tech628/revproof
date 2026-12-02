@@ -21,7 +21,7 @@ def main():
     requirements.write_text(
         "transformers==4.57.6\naccelerate==1.15.0\n"
         "bitsandbytes==0.50.2\n", encoding="utf-8")
-    files = sorted(ROOT.glob("*.py")) + sorted((ROOT / "span_editor").glob("*.py"))
+    files = sorted(ROOT.glob("*.py")) + sorted((ROOT / "span_editor").glob("*.py")) + sorted((ROOT / "tests").glob("*.py")) + sorted((ROOT / "experiments").glob("*.py"))
     files += [requirements, ROOT / "research" / "colab_open_span_v15.md"]
     bundle = OUT / "revproof_v15_colab_code.zip"
     with ZipFile(bundle, "w", ZIP_DEFLATED) as archive:
@@ -64,7 +64,7 @@ def main():
             cell("import subprocess\n"
                  "subprocess.run(['python', '-m', 'pip', 'install', '-q', '-r', "
                  "'requirements-colab-v15.txt'], check=True)\n"
-                 "subprocess.run(['python', '-m', 'unittest', 'test_open_span_v15', "
+                 "subprocess.run(['python', '-m', 'unittest', 'tests.test_open_span_v15', "
                  "'-q'], check=True)\n"),
             cell("import os, subprocess\n"
                  "os.environ['HF_HOME'] = '/content/hf_cache'\n"

@@ -19,7 +19,7 @@ read the exact V11 preflight counts. The V2 adapter is a warm start, so the
 ```bash
 cd ~/revproof
 unzip -o ~/revproof_window_v11.zip -d ~/revproof
-.venv_blackwell/bin/python -m unittest test_span_editor_v11 test_span_editor_v10 test_span_editor_v2 -q
+.venv_blackwell/bin/python -m unittest tests.test_span_editor_v11 tests.test_span_editor_v10 tests.test_span_editor_v2 -q
 test -s data/fruit/sentence_v10/train.jsonl
 test -s data/fruit/sentence_v10/dev.jsonl
 test -s data/fruit/span_v2/span_dev_v2.jsonl

@@ -25,7 +25,7 @@ test -s data/fruit/span_v2/span_dev_v2.jsonl
 test -s runs/span_selector_v2/model/config.json
 test -s runs/span_locator_v2/model/config.json
 test -s runs/span_infiller_v2/adapter/adapter_config.json
-.venv_blackwell/bin/python -m unittest test_span_editor_v3.py -v
+.venv_blackwell/bin/python -m unittest tests.test_span_editor_v3 -v
 nvidia-smi
 df -h . /tmp
 mkdir -p runs

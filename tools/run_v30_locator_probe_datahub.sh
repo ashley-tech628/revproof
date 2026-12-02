@@ -17,7 +17,7 @@ for file in data/fruit/span_v2/span_dev_v2.jsonl \
   test -s "$file" || { echo "Missing $file" >&2; exit 2; }
 done
 
-"$py" -m unittest test_probe_locator_v30 -q
+"$py" -m unittest tests.test_probe_locator_v30 -q
 "$py" -u -m span_editor.probe_locator_v30 \
   --data data/fruit/span_v2/span_dev_v2.jsonl \
   --split research/v25_frozen_development_split.json \

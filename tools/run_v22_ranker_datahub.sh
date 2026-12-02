@@ -32,7 +32,7 @@ for file in "$v2train" "$v2dev" "$v10train" "$v10dev" \
     test -s "$file" || { echo "Missing required file: $file" >&2; exit 2; }
 done
 
-"$py" -m unittest test_ranker_v22 test_candidate_v21 test_focused_v17 -q
+"$py" -m unittest tests.test_ranker_v22 tests.test_candidate_v21 tests.test_focused_v17 -q
 
 if ! test -s "$v16locator/config.json"; then
     "$py" -u -m span_editor.train_locator_v16 \

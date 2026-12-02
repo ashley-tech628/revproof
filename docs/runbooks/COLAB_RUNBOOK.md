@@ -27,10 +27,10 @@ The built-in Flask pair benchmark is a wiring check. A research benchmark needs 
 To compare augmentation sources, create an audit CSV for each generator. Use the same number of generated train examples per source:
 
 ```bash
-python make_reranker_pairs.py --data data/real.jsonl --split train --audit data/sft_train_audit.csv --generated-source sft --max-generated-per-row 1 --output runs/sft_rerank_train.jsonl
-python make_reranker_pairs.py --data data/real.jsonl --split dev --output runs/rerank_dev.jsonl
-python train_reranker.py --train runs/sft_rerank_train.jsonl --dev runs/rerank_dev.jsonl --output runs/reranker_sft
-python retrieval_eval.py --benchmark data/retrieval_test.jsonl --method version_reranker --model runs/reranker_sft/model --output runs/reranker_sft_test.json
+python -m experiments.make_reranker_pairs --data data/real.jsonl --split train --audit data/sft_train_audit.csv --generated-source sft --max-generated-per-row 1 --output runs/sft_rerank_train.jsonl
+python -m experiments.make_reranker_pairs --data data/real.jsonl --split dev --output runs/rerank_dev.jsonl
+python -m experiments.train_reranker --train runs/sft_rerank_train.jsonl --dev runs/rerank_dev.jsonl --output runs/reranker_sft
+python -m experiments.retrieval_eval --benchmark data/retrieval_test.jsonl --method version_reranker --model runs/reranker_sft/model --output runs/reranker_sft_test.json
 ```
 
 Repeat from the same cross-encoder initialization for real-only, template, prompt-only, SFT, and any DPO augmentation. Match train-example counts. `retrieval_eval.py` reports query-level metrics; use revision-group resampling for confidence intervals once there are enough independent groups. Never train the reranker on test gold answers or test-derived generations.

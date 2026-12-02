@@ -5,7 +5,7 @@ import unittest
 from span_editor.validate_locator_v25 import select_frozen_rows
 
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class FrozenGeneratorSplitTest(unittest.TestCase):

@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 
 from revproof_data import read_records
-from run_datahub_pilot import run
+from experiments.run_datahub_pilot import run
 
 
 def main():
@@ -13,7 +13,7 @@ def main():
     ap.add_argument("--reranker-model", default="cross-encoder/ms-marco-MiniLM-L6-v2")
     ap.add_argument("--epochs", type=float, default=2)
     args = ap.parse_args()
-    root = Path(__file__).parent
+    root = Path(__file__).resolve().parents[1]
     data = (root / args.data).resolve()
     rows = read_records(data)
     if any(r["source_type"] != "real" for r in rows):

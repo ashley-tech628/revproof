@@ -33,7 +33,7 @@ saved V4 selector pairs; the frozen next 100 remain untouched.
 ```bash
 cd ~/revproof
 unzip -o ~/revproof_multispan_v6.zip -d ~/revproof
-.venv_blackwell/bin/python -m unittest test_span_editor_v4 test_span_editor_v6 -q
+.venv_blackwell/bin/python -m unittest tests.test_span_editor_v4 tests.test_span_editor_v6 -q
 df -h . /tmp
 set -o pipefail
 export HF_HOME="$HOME/.cache/huggingface"

@@ -19,7 +19,7 @@ split=research/v25_frozen_development_split.json
 seen=runs/span_v2_next100/predictions.jsonl
 baseline=runs/qwen14_v21_baseline_validation300/predictions.jsonl
 
-"$py" -m unittest test_repair_v41 -q
+"$py" -m unittest tests.test_repair_v41 -q
 case "$stage" in
   check|collect)
     test "$amount" -ge 1 && test "$amount" -le 5500

@@ -24,7 +24,7 @@ for file in "$parent/adapter_config.json" "$parent/adapter_model.safetensors" \
   test -s "$file" || { echo "Missing $file" >&2; exit 2; }
 done
 
-"$py" -m unittest test_t5gemma_v29b test_t5gemma_v29 -q
+"$py" -m unittest tests.test_t5gemma_v29b tests.test_t5gemma_v29 -q
 train_args=(
   --v2-train data/fruit/span_v2/span_train_v2.jsonl
   --v10-train data/fruit/sentence_v10/train.jsonl

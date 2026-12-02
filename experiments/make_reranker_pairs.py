@@ -5,7 +5,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from prepare_preferences import parse_label
+from experiments.prepare_preferences import parse_label
 from revproof_data import apply_edit, old_document, read_records
 
 

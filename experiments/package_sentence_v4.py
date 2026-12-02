@@ -11,14 +11,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     names = ["README.md", "research/README.md", "results/README.md",
              "research/datahub_sentence_editor_v4.md",
              "results/span_v1_fresh_dev/summary.json",
              "results/span_v2_frozen_dev/next_dev_100_v3_frozen.json",
              "results/span_v3_seen_probe/ANALYSIS.md",
              "fruit_data.py", "fruit_local.py", "fruit_span.py",
-             "evaluate_fruit_gate.py", "test_span_editor_v4.py"]
+             "evaluate_fruit_gate.py", "tests/__init__.py", "tests/test_span_editor_v4.py"]
     names.extend(p.relative_to(root).as_posix() for p in
                  sorted((root / "span_editor").glob("*.py")))
     checks = {name: hashlib.sha256((root / name).read_bytes()).hexdigest()

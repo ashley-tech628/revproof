@@ -40,7 +40,7 @@ download_one() {
 
 case "$stage" in
   check)
-    "$py" -m unittest test_full_edit_v42 -q
+    "$py" -m unittest tests.test_full_edit_v42 -q
     "$py" -m pip install -q 'tfrecord>=1.14,<2' 'rouge-score==0.1.2'
     echo 'V42 code and metric dependencies ready.'
     ;;

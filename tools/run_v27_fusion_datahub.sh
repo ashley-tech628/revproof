@@ -19,7 +19,7 @@ for file in "$train" "$dev" "$split" "$seen" "$qwen"; do
   test -s "$file" || { echo "Missing $file" >&2; exit 2; }
 done
 
-"$py" -m unittest test_fusion_v27 -q
+"$py" -m unittest tests.test_fusion_v27 -q
 
 if ! test -s "$ranker/protocol.json" ||
    ! { test -s "$ranker/model/model.safetensors" ||

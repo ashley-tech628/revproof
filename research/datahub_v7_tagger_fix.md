@@ -19,7 +19,7 @@ Upload `revproof_v7_tagger_fix.zip` to `/home/xil277/`, then run:
 ```bash
 cd ~/revproof
 unzip -o ~/revproof_v7_tagger_fix.zip -d ~/revproof
-.venv_blackwell/bin/python -m unittest test_span_editor_v7 -q
+.venv_blackwell/bin/python -m unittest tests.test_span_editor_v7 -q
 set -o pipefail
 export HF_HOME="$HOME/.cache/huggingface"
 export TOKENIZERS_PARALLELISM=false

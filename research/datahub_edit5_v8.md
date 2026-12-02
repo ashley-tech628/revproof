@@ -32,7 +32,7 @@ FRUIT JSONL shards and `.venv_blackwell` already exist in `~/revproof`.
 ```bash
 cd ~/revproof
 unzip -o ~/revproof_edit5_v8_2.zip -d ~/revproof
-.venv_blackwell/bin/python -m unittest test_edit5_v8 -q
+.venv_blackwell/bin/python -m unittest tests.test_edit5_v8 -q
 for i in 0 1 2 3 4 5 6 7 8; do test -s "data/fruit/train_$(printf '%05d' "$i").jsonl" || exit 1; done
 test -s data/fruit/dev_00009.jsonl
 

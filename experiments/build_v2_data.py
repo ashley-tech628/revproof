@@ -142,7 +142,7 @@ def build(root):
 
 
 def main():
-    root = Path(__file__).parent
+    root = Path(__file__).resolve().parents[1]
     output = root / "data" / "real_v2.jsonl"
     rows = build(root)
     output.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),

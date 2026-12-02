@@ -13,7 +13,7 @@ from pathlib import Path
 
 from evaluate_fruit_gate import lcs_f1, words
 from fruit_local import choose, load, prompt, reconstruct
-from train_fruit_local import encode
+from experiments.train_fruit_local import encode
 
 
 def edit_content_f1(old, prediction, gold):

@@ -15,7 +15,7 @@ test ! -e "$out/predictions.jsonl" || {
     echo "Output already exists: $out" >&2
     exit 2
 }
-.venv_blackwell/bin/python -m unittest test_focused_v17 -q
+.venv_blackwell/bin/python -m unittest tests.test_focused_v17 -q
 .venv_blackwell/bin/python -u -m span_editor.evaluate_focused_v17 \
     --data data/fruit/span_v2/span_dev_v2.jsonl \
     --v2-predictions runs/span_v2_next100/predictions.jsonl \

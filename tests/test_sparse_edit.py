@@ -3,12 +3,12 @@ import json
 import unittest
 from pathlib import Path
 
-from evaluate_sparse_editor import assess, summarize
-from evaluate_oracle_infill import assess_infill
+from experiments.evaluate_sparse_editor import assess, summarize
+from experiments.evaluate_oracle_infill import assess_infill
 from revproof_data import read_records
 from sparse_edit import (apply_script, edit_prompt, gold_script,
                          oracle_infill_prompt, parse_script, script_text)
-from train_sparse_editor import encode_row
+from experiments.train_sparse_editor import encode_row
 
 
 class TinyTokenizer:
@@ -28,7 +28,7 @@ class TinyTokenizer:
 class SparseEditTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.rows = read_records(Path(__file__).parent / "data" / "real_v2.jsonl")
+        cls.rows = read_records(Path(__file__).resolve().parents[1] / "data" / "real_v2.jsonl")
 
     def test_all_real_gold_scripts_reconstruct_exactly(self):
         for row in self.rows:

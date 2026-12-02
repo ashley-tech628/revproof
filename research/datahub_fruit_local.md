@@ -15,7 +15,7 @@ Upload `revproof_fruit_local_gate.zip` to the DataHub home directory. Then:
 ```bash
 cd ~/revproof
 unzip -o ~/revproof_fruit_local_gate.zip -d ~/revproof
-.venv_blackwell/bin/python -m unittest test_fruit_local.py test_fruit_data.py test_fruit_gate.py -v
+.venv_blackwell/bin/python -m unittest tests.test_fruit_local tests.test_fruit_data tests.test_fruit_gate -v
 test -s data/fruit/train_00000.jsonl
 test -s data/fruit/dev_00009.jsonl
 ```
@@ -55,12 +55,12 @@ cache and `.venv_blackwell` can be reused.
 cd ~/revproof
 set -o pipefail
 export HF_HOME="$HOME/.cache/huggingface"
-.venv_blackwell/bin/python -u train_fruit_local.py \
+.venv_blackwell/bin/python -u -m experiments.train_fruit_local \
   --train data/fruit/local_gate/local_train_00000.jsonl \
   --dev data/fruit/local_gate/local_dev_00009.jsonl \
   --positive-control --max-steps 120 --logging-steps 5 \
   --output runs/fruit_local_control120 2>&1 | tee runs/fruit_local_control120_train.log
-.venv_blackwell/bin/python -u evaluate_fruit_local.py \
+.venv_blackwell/bin/python -u -m experiments.evaluate_fruit_local \
   --data data/fruit/local_gate/local_train_00000.jsonl \
   --adapter runs/fruit_local_control120/adapter \
   --positive-control --output runs/fruit_local_control120_compare \
@@ -84,12 +84,12 @@ replacement; it does not claim a model-family improvement.
 ```bash
 cd ~/revproof
 set -o pipefail
-.venv_blackwell/bin/python -u train_fruit_local.py \
+.venv_blackwell/bin/python -u -m experiments.train_fruit_local \
   --train data/fruit/local_gate/local_train_00000.jsonl \
   --dev data/fruit/local_gate/local_dev_00009.jsonl \
   --max-train-rows 2000 --max-steps 500 --logging-steps 5 \
   --output runs/fruit_local_gate500 2>&1 | tee runs/fruit_local_gate500_train.log
-.venv_blackwell/bin/python -u evaluate_fruit_local.py \
+.venv_blackwell/bin/python -u -m experiments.evaluate_fruit_local \
   --data data/fruit/local_gate/local_dev_00009.jsonl \
   --adapter runs/fruit_local_gate500/adapter \
   --max-rows 100 --output runs/fruit_local_gate500_compare \

@@ -10,11 +10,11 @@ Upload the latest project zip to DataHub `~`, then run:
 cd ~
 unzip -o revproof_training.zip
 cd ~/revproof
-.venv_blackwell/bin/python -m unittest discover -p 'test_*.py' -q
+.venv_blackwell/bin/python -m unittest discover -s tests -t . -p 'test_*.py' -q
 mkdir -p data/external
 curl -L --fail --silent --show-error https://raw.githubusercontent.com/kunpai/codocbench/main/dataset/train.jsonl -o data/external/codocbench_train.jsonl
 sha256sum data/external/codocbench_train.jsonl
-.venv_blackwell/bin/python prepare_codocbench.py --input data/external/codocbench_train.jsonl --output data/external/codocbench_train_silver.jsonl
+.venv_blackwell/bin/python -m experiments.prepare_codocbench --input data/external/codocbench_train.jsonl --output data/external/codocbench_train_silver.jsonl
 ```
 
 The raw SHA-256 observed on 2026-11-06 was `9eef860afedcbf059a4f2e408cafbaa6c61ffbf4369e687a9b45ae80f7ac7c6d`. Stop and inspect if it differs; the publisher may have updated the file. The converter should report 2,300 kept rows. Do not call them audited factual examples.
@@ -22,8 +22,8 @@ The raw SHA-256 observed on 2026-11-06 was `9eef860afedcbf059a4f2e408cafbaa6c61f
 First run the deliberately overlapping **training positive controls** (not research scores):
 
 ```bash
-.venv_blackwell/bin/python codoc_experiment.py --data data/external/codocbench_train_silver.jsonl --objective full --positive-control --max-steps 120 --output runs/codoc_smoke_full
-.venv_blackwell/bin/python codoc_experiment.py --data data/external/codocbench_train_silver.jsonl --objective plan --positive-control --max-steps 120 --output runs/codoc_smoke_plan
+.venv_blackwell/bin/python -m experiments.codoc_experiment --data data/external/codocbench_train_silver.jsonl --objective full --positive-control --max-steps 120 --output runs/codoc_smoke_full
+.venv_blackwell/bin/python -m experiments.codoc_experiment --data data/external/codocbench_train_silver.jsonl --objective plan --positive-control --max-steps 120 --output runs/codoc_smoke_plan
 ```
 
 Read each `dev_summary.json` and `dev_predictions.jsonl`. The three evaluation examples are the *same* three training examples by design. The intended check is that the model can learn and decode these examples. If either stays at zero, inspect target formatting, token lengths, adapter loading, and generation before trusting a longer run; increasing model size is not the next step.
@@ -31,8 +31,8 @@ Read each `dev_summary.json` and `dev_predictions.jsonl`. The three evaluation e
 Only after the positive controls work, run the matched silver development comparison:
 
 ```bash
-.venv_blackwell/bin/python codoc_experiment.py --data data/external/codocbench_train_silver.jsonl --objective full --max-steps 300 --output runs/codoc_full_300
-.venv_blackwell/bin/python codoc_experiment.py --data data/external/codocbench_train_silver.jsonl --objective plan --max-steps 300 --output runs/codoc_plan_300
+.venv_blackwell/bin/python -m experiments.codoc_experiment --data data/external/codocbench_train_silver.jsonl --objective full --max-steps 300 --output runs/codoc_full_300
+.venv_blackwell/bin/python -m experiments.codoc_experiment --data data/external/codocbench_train_silver.jsonl --objective plan --max-steps 300 --output runs/codoc_plan_300
 ```
 
 Each output directory contains `protocol.json`, `train_metrics.json`, `dev_predictions.jsonl`, `dev_summary.json`, and `adapter/`. Record project counts, eligible row counts and exact/valid-plan results. The two objectives use the same eligible rows and optimizer-step budget, but target lengths and token-level loss differ. This pilot diagnoses feasibility; a final model comparison requires a larger tuned budget, semantic audit, and a new untouched technical-document holdout.

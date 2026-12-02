@@ -18,7 +18,7 @@ for file in "$v2train" "$v2dev" "$v10train" "$v10dev" "$v2pred" "$oldpred"; do
     test -s "$file" || { echo "Missing required file: $file" >&2; exit 2; }
 done
 
-"$py" -m unittest test_locator_v16 test_locator_v25 test_probe_candidates_v24 -q
+"$py" -m unittest tests.test_locator_v16 tests.test_locator_v25 tests.test_probe_candidates_v24 -q
 
 if ! test -s "$out/model/config.json"; then
     "$py" -u -m span_editor.train_locator_v16 \

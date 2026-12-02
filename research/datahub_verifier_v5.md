@@ -18,7 +18,7 @@ that the course workspace has room before training.
 ```bash
 cd ~/revproof
 unzip -o ~/revproof_sentence_verifier_v5.zip -d ~/revproof
-.venv_blackwell/bin/python -m unittest test_span_editor_v4 -q
+.venv_blackwell/bin/python -m unittest tests.test_span_editor_v4 -q
 .venv_blackwell/bin/python -u -m span_editor.verifier_v5 prepare \
   --train data/fruit/sentence_v4/train.jsonl \
   --dev data/fruit/sentence_v4/dev.jsonl \

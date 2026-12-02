@@ -9,8 +9,9 @@ OUTPUT = ROOT.parent / "revproof_v35_fact_plan_and_30b_pilot.zip"
 FILES = (
     "span_editor/audit_fact_plan_v35.py",
     "span_editor/evaluate_model_ceiling_v35.py",
-    "test_v35_fact_plan.py",
-    "test_v35_model_ceiling.py",
+    "tests/__init__.py",
+    "tests/test_v35_fact_plan.py",
+    "tests/test_v35_model_ceiling.py",
     "tools/run_v35_fact_audit_datahub.sh",
     "tools/run_v35_model_ceiling_datahub.sh",
     "research/v35_pilot_datahub.md",

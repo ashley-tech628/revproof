@@ -15,8 +15,9 @@ FILES = [
     "span_editor/evaluate_focused_v17.py",
     "span_editor/locator_v16.py",
     "span_editor/train_locator_v16.py",
-    "test_focused_v17.py",
-    "test_locator_v16.py",
+    "tests/__init__.py",
+    "tests/test_focused_v17.py",
+    "tests/test_locator_v16.py",
     "tools/run_v17_datahub.sh",
 ]
 

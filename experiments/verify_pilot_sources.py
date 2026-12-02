@@ -27,7 +27,7 @@ def main():
     ap.add_argument("--include-v2", action="store_true",
                     help="also verify previously untested v22-to-v23 held-out Node edits")
     args = ap.parse_args()
-    root = Path(__file__).parent
+    root = Path(__file__).resolve().parents[1]
     cache = Path(args.cache)
     node = [json.loads(line) for line in (root / "data/node_selected_sources.jsonl")
             .read_text(encoding="utf-8").splitlines() if line]

@@ -72,7 +72,7 @@ def main():
     requirements = "transformers==4.57.6\naccelerate==1.15.0\n"
     bundle = OUT / "revproof_locator_v16_colab_ready.zip"
     with ZipFile(bundle, "w", ZIP_DEFLATED) as archive:
-        for path in sorted(ROOT.glob("*.py")) + sorted((ROOT / "span_editor").glob("*.py")):
+        for path in sorted(ROOT.glob("*.py")) + sorted((ROOT / "span_editor").glob("*.py")) + sorted((ROOT / "tests").glob("*.py")) + sorted((ROOT / "experiments").glob("*.py")):
             archive.write(path, "revproof/" + path.relative_to(ROOT).as_posix())
         archive.writestr("revproof/requirements-colab-v16.txt", requirements)
         archive.writestr("revproof/data/fruit/v16_input_manifest.json",
@@ -118,7 +118,7 @@ def main():
                  "subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '-r', "
                  "'requirements-colab-v16.txt'], check=True)\n"
                  "subprocess.run([sys.executable, '-m', 'unittest', "
-                 "'test_locator_v16', 'test_span_editor_v2', 'test_v2_augmentation', '-q'], "
+                 "'tests.test_locator_v16', 'tests.test_span_editor_v2', 'tests.test_v2_augmentation', '-q'], "
                  "check=True)\n"),
             cell("import os, subprocess, sys\n"
                  "os.environ['HF_HOME'] = '/content/hf_cache'\n"

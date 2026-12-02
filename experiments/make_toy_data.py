@@ -27,7 +27,7 @@ def build_rows():
 
 
 if __name__ == "__main__":
-    path = Path(__file__).parent / "data" / "toy.jsonl"
+    path = Path(__file__).resolve().parents[1] / "data" / "toy.jsonl"
     path.parent.mkdir(exist_ok=True)
     path.write_text("\n".join(json.dumps(x) for x in build_rows()) + "\n", encoding="utf-8")
     print(path)

@@ -10,7 +10,8 @@ FILES = (
     "span_editor/evaluate_evidence_plan_v37.py",
     "span_editor/table_alignment_v36.py",
     "span_editor/relation_gate_v36.py",
-    "test_evidence_plan_v37.py",
+    "tests/__init__.py",
+    "tests/test_evidence_plan_v37.py",
     "tools/run_v37_evidence_plan_datahub.sh",
     "research/v37_evidence_plan_pilot.md",
 )

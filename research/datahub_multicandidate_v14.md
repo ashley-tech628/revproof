@@ -7,7 +7,7 @@ Upload `revproof_multicandidate_v14.zip` to `~`, then run:
 ```bash
 cd ~/revproof
 unzip -o ~/revproof_multicandidate_v14.zip -d ~/revproof
-.venv_blackwell/bin/python -m unittest test_multicandidate_v14 test_focused_v13 -q
+.venv_blackwell/bin/python -m unittest tests.test_multicandidate_v14 tests.test_focused_v13 -q
 test -s runs/qwen14_focused_v13_base_seen20/predictions.jsonl
 export HF_HOME=/tmp/revproof_qwen_cache
 export TOKENIZERS_PARALLELISM=false

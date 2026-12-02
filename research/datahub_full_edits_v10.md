@@ -24,7 +24,7 @@ Upload `revproof_full_edits_v10.zip` to the Jupyter file browser root
 ```bash
 cd ~/revproof
 unzip -o ~/revproof_full_edits_v10.zip -d ~/revproof
-.venv_blackwell/bin/python -m unittest test_span_editor_v10 test_span_editor_v2 -q
+.venv_blackwell/bin/python -m unittest tests.test_span_editor_v10 tests.test_span_editor_v2 -q
 for i in 0 1 2 3 4 5 6 7 8; do
   test -s "data/fruit/train_$(printf '%05d' "$i").jsonl" || { echo "missing shard $i"; exit 1; }
 done
@@ -169,7 +169,7 @@ training, compare a one-item prompt using the same saved adapter:
 ```bash
 cd ~/revproof
 unzip -o ~/revproof_v10_eval_single_fix.zip -d ~/revproof
-.venv_blackwell/bin/python -m unittest test_span_editor_v10 test_span_editor_v2 -q
+.venv_blackwell/bin/python -m unittest tests.test_span_editor_v10 tests.test_span_editor_v2 -q
 .venv_blackwell/bin/python -u -m span_editor.evaluate_v10 \
   --data data/fruit/span_v2/span_dev_v2.jsonl \
   --v2-predictions runs/span_v2_next100/predictions.jsonl \

@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from run_datahub_pilot import run
+from experiments.run_datahub_pilot import run
 
 
 def main():
@@ -16,7 +16,7 @@ def main():
     ap.add_argument("--min-pairs", type=int, default=5)
     ap.add_argument("--min-groups", type=int, default=3)
     args = ap.parse_args()
-    root = Path(__file__).parent
+    root = Path(__file__).resolve().parents[1]
     output = (root / args.output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     log = output / "commands.jsonl"

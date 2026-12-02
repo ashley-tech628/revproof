@@ -29,7 +29,7 @@ Upload `revproof_v9_field_copy_balanced.zip` to the Jupyter file browser root, w
 ```bash
 cd ~/revproof
 unzip -o ~/revproof_v9_field_copy_balanced.zip -d ~/revproof
-.venv_blackwell/bin/python -m unittest test_span_editor_v9 test_span_editor_v2 -q
+.venv_blackwell/bin/python -m unittest tests.test_span_editor_v9 tests.test_span_editor_v2 -q
 ```
 
 ## 2. Confirm required existing files

@@ -13,7 +13,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 FILES = [
     "README.md", "fruit_data.py", "fruit_local.py", "fruit_span.py",
-    "evaluate_fruit_gate.py", "test_span_editor.py", "requirements-datahub.txt",
+    "evaluate_fruit_gate.py", "tests/__init__.py",
+    "tests/test_span_editor.py", "requirements-datahub.txt",
     "research/README.md", "research/datahub_span_editor.md",
     "results/README.md",
 ]

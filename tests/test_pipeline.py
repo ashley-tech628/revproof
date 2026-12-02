@@ -6,13 +6,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from make_toy_data import build_rows
-from make_retrieval_benchmark import build as build_retrieval
-from make_retrieval_pool import build as build_fixed_pool
-from make_reranker_pairs import build as build_reranker
-from prepare_preferences import build_pairs
+from experiments.make_toy_data import build_rows
+from experiments.make_retrieval_benchmark import build as build_retrieval
+from experiments.make_retrieval_pool import build as build_fixed_pool
+from experiments.make_reranker_pairs import build as build_reranker
+from experiments.prepare_preferences import build_pairs
 from revproof_data import check_candidate, old_document, prompt_v2, read_records, template_edit
-from retrieval_eval import bm25, score_row
+from experiments.retrieval_eval import bm25, score_row
 
 
 class PipelineTest(unittest.TestCase):
@@ -64,7 +64,7 @@ class PipelineTest(unittest.TestCase):
             git("commit", "-qm", "new docs")
             git("tag", "v2")
             output = repo / "candidates.jsonl"
-            subprocess.run([sys.executable, str(Path(__file__).parent / "collect_candidates.py"),
+            subprocess.run([sys.executable, "-m", "experiments.collect_candidates",
                             "--repo", str(repo), "--old-tag", "v1", "--new-tag", "v2",
                             "--output", str(output)], check=True, capture_output=True, text=True)
             candidates = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
@@ -94,7 +94,7 @@ class PipelineTest(unittest.TestCase):
         self.assertFalse(assessment["checks"]["protected_facts_present"])
 
     def test_flask_prompt_pilot_false_accept_is_caught(self):
-        rows = read_records(Path(__file__).parent / "data" / "flask_pilot_audited.jsonl")
+        rows = read_records(Path(__file__).resolve().parents[1] / "data" / "flask_pilot_audited.jsonl")
         observed = {"flask_python_min_change": "Python Version",
                     "flask_python_min_keep": "Python Version: 3.9"}
         for row in rows:
@@ -104,7 +104,7 @@ class PipelineTest(unittest.TestCase):
             self.assertFalse(assessment["passes_string_checks"])
 
     def test_real_pilot_gold_and_fixed_pool(self):
-        rows = read_records(Path(__file__).parent / "data" / "real.jsonl")
+        rows = read_records(Path(__file__).resolve().parents[1] / "data" / "real.jsonl")
         self.assertEqual({s: len({r["group"] for r in rows if r["split"] == s})
                           for s in ("train", "dev", "test")},
                          {"train": 15, "dev": 4, "test": 3})
@@ -121,7 +121,7 @@ class PipelineTest(unittest.TestCase):
                                             and not c["relevant"] for c in query["candidates"]), 1)
 
     def test_v2_fact_cards_and_fresh_holdout(self):
-        rows = read_records(Path(__file__).parent / "data" / "real_v2.jsonl")
+        rows = read_records(Path(__file__).resolve().parents[1] / "data" / "real_v2.jsonl")
         self.assertEqual({s: len({r["group"] for r in rows if r["split"] == s})
                           for s in ("train", "dev", "test")},
                          {"train": 15, "dev": 7, "test": 4})

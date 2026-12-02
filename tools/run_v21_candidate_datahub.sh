@@ -16,7 +16,7 @@ for file in "$v2train" "$v2dev" "$v10train" "$v10dev" \
     runs/locator_v16_colab_seen100_strict/predictions.jsonl; do
     test -s "$file" || { echo "Missing $file" >&2; exit 2; }
 done
-"$py" -m unittest test_candidate_v21 test_focused_v17 test_focused_v19 -q
+"$py" -m unittest tests.test_candidate_v21 tests.test_focused_v17 tests.test_focused_v19 -q
 
 locator="${1:-runs/locator_v16_colab_pilot/model}"
 if ! test -s "$locator/config.json"; then

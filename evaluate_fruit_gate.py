@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 
 from fruit_data import normalize_fruit
-from train_fruit_editor import choose_rows, encode, load_rows
+from experiments.train_fruit_editor import choose_rows, encode, load_rows
 
 
 def words(text):

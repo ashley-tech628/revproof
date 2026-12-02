@@ -31,7 +31,7 @@ for file in \
     runs/locator_v16_colab_seen100_strict/predictions.jsonl; do
     test -s "$file"
 done
-"$py" -m unittest test_focused_v17 test_focused_v19 -q
+"$py" -m unittest tests.test_focused_v17 tests.test_focused_v19 -q
 
 if ! test -s "$out/adapter/adapter_config.json"; then
     "$py" -u -m span_editor.train_model_swap_v20 \

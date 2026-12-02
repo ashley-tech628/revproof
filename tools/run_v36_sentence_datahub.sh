@@ -23,7 +23,7 @@ for file in data/fruit/span_v2/span_train_v2.jsonl \
             "$base/adapter_config.json"; do
   test -s "$file" || { echo "Missing $file" >&2; exit 2; }
 done
-"$py" -m unittest test_sentence_v36 test_table_alignment_v36 test_relation_gate_v36 -q
+"$py" -m unittest tests.test_sentence_v36 tests.test_table_alignment_v36 tests.test_relation_gate_v36 -q
 
 train_args=(
   --v2-train data/fruit/span_v2/span_train_v2.jsonl

@@ -43,7 +43,7 @@ Upload `revproof_v7_masked_editor.zip` to the Jupyter file browser at `/home/xil
 ```bash
 cd ~/revproof
 unzip -o ~/revproof_v7_masked_editor.zip -d ~/revproof
-.venv_blackwell/bin/python -m unittest test_span_editor_v4 test_span_editor_v6 test_span_editor_v7 -q
+.venv_blackwell/bin/python -m unittest tests.test_span_editor_v4 tests.test_span_editor_v6 tests.test_span_editor_v7 -q
 df -h . /tmp
 export HF_HOME="$HOME/.cache/huggingface"
 export TOKENIZERS_PARALLELISM=false

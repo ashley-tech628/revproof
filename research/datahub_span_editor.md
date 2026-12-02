@@ -41,7 +41,7 @@ unzip -o ~/revproof_span_editor_v1.zip -d ~/revproof
 command -v nvidia-smi && nvidia-smi
 df -h . /tmp
 du -sh ~/.cache/huggingface .venv_blackwell runs 2>/dev/null
-.venv_blackwell/bin/python -m unittest test_span_editor.py -v
+.venv_blackwell/bin/python -m unittest tests.test_span_editor -v
 ```
 
 If `nvidia-smi` is unavailable, restart DataHub with a GPU allocation before

@@ -12,8 +12,9 @@ FILES = (
     "span_editor/evidence_plan_v37.py",
     "span_editor/table_alignment_v36.py",
     "span_editor/relation_gate_v36.py",
-    "test_safe_multiloc_v39.py",
-    "test_multiloc_v38.py",
+    "tests/__init__.py",
+    "tests/test_safe_multiloc_v39.py",
+    "tests/test_multiloc_v38.py",
     "tools/run_v39_safe_multiloc_datahub.sh",
     "research/v38_review_and_v39_decision.md",
 )

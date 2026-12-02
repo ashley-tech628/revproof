@@ -18,7 +18,7 @@ if pgrep -f '[s]pan_editor.train_full_edit_v42' >/dev/null; then
   exit 2
 fi
 
-"$py" -m unittest test_checkpoint_probe_v42 -q
+"$py" -m unittest tests.test_checkpoint_probe_v42 -q
 "$py" -c 'import rouge_score, tfrecord'
 if ! test -s "$dev"; then
   mkdir -p "$(dirname "$dev")"

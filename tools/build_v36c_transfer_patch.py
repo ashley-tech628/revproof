@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "span_editor/train_sentence_v36.py",
     "span_editor/relation_gate_v36.py",
-    "test_relation_gate_v36.py",
+    "tests/__init__.py",
+    "tests/test_relation_gate_v36.py",
     "tools/run_v36_sentence_datahub.sh",
     "research/v36c_transfer_pilot.md",
 )

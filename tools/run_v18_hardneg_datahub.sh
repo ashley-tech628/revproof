@@ -12,7 +12,7 @@ test -s data/fruit/span_v2/span_train_v2.jsonl
 test -s data/fruit/sentence_v10/train.jsonl
 test -s runs/span_v2_next100/predictions.jsonl
 test -s runs/locator_v16_colab_seen100_strict/predictions.jsonl
-"$py" -m unittest test_focused_v17 test_focused_v18 -q
+"$py" -m unittest tests.test_focused_v17 tests.test_focused_v18 -q
 
 if ! test -s "$out/adapter/adapter_config.json"; then
     "$py" -u -m span_editor.train_focused_v18 \

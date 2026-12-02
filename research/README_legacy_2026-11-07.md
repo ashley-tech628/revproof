@@ -34,9 +34,9 @@ For UCSD DataHub's Blackwell GPU, follow [DATAHUB_RUNBOOK.md](../DATAHUB_RUNBOOK
 Run local checks:
 
 ```bash
-python -m unittest discover -p 'test_*.py' -v
-python make_toy_data.py
-python evaluate_generator.py --data data/toy.jsonl --split test --template-only --output runs/toy_template.jsonl
+python -m unittest discover -s tests -t . -p 'test_*.py' -v
+python -m experiments.make_toy_data
+python -m experiments.evaluate_generator --data data/toy.jsonl --split test --template-only --output runs/toy_template.jsonl
 ```
 
 Toy rows are fictional pipeline checks only. `--allow-synthetic-smoke` is required to train on them and records that the run is not a research result.
@@ -50,9 +50,9 @@ Only source-checked revisions belong in `data/real.jsonl`. The current pilot use
 Rebuild and verify the pilot:
 
 ```bash
-python build_pilot_data.py
-python verify_pilot_sources.py --cache ../work/pilot_source_cache
-python -m unittest discover -p test_pipeline.py -v
+python -m experiments.build_pilot_data
+python -m experiments.verify_pilot_sources --cache ../work/pilot_source_cache
+python -m unittest discover -s tests -t . -p test_pipeline.py -v
 ```
 
 The source verifier needs network access once; the committed JSONL dataset does not.
@@ -61,7 +61,7 @@ To collect *unreviewed* candidates from a public repository:
 
 ```bash
 git clone --filter=blob:none https://github.com/pallets/flask.git /content/flask
-python collect_candidates.py --repo /content/flask --old-tag 3.0.3 --new-tag 3.1.0 --path docs --output data/flask_candidates.jsonl
+python -m experiments.collect_candidates --repo /content/flask --old-tag 3.0.3 --new-tag 3.1.0 --path docs --output data/flask_candidates.jsonl
 ```
 
 The 13 Flask hunks contained one directly usable factual change. Raw diff counts are not training-set counts. Inspect official release notes first, then align old/new documentation around actual behavior changes.
@@ -69,7 +69,7 @@ The 13 Flask hunks contained one directly usable factual change. Raw diff counts
 For a large diff, `triage_candidates.py` removes obvious snippet-markup changes and ranks numeric or qualifier changes for human review. It ranked 95 of 780 FastAPI English-documentation hunks from one local tag comparison; the remaining 95 are **still unverified** and excluded hunks must be sampled for false negatives:
 
 ```bash
-python triage_candidates.py --input data/candidates.jsonl --output data/triaged.jsonl --top 100
+python -m experiments.triage_candidates --input data/candidates.jsonl --output data/triaged.jsonl --top 100
 ```
 
 ## Generator experiment
@@ -79,14 +79,14 @@ Use the *same model ID* throughout a comparison:
 On the ECE285 DataHub Blackwell GPU, the frozen pilot runner executes template, prompt-only, QLoRA SFT, and equal-budget four-candidate filtered comparisons on dev and test, then aggregates a table. It records the dataset SHA-256 and every command. This is a small pilot, not a population-level performance estimate:
 
 ```bash
-.venv_blackwell/bin/python run_datahub_pilot.py --stage all
-.venv_blackwell/bin/python run_retrieval_pilot.py
+.venv_blackwell/bin/python -m experiments.run_datahub_pilot --stage all
+.venv_blackwell/bin/python -m experiments.run_retrieval_pilot
 ```
 
 For the revised fact-card task, use a **new output directory** and the predeclared [v2 protocol](../data/v2_protocol.md):
 
 ```bash
-.venv_blackwell/bin/python run_datahub_pilot.py --data data/real_v2.jsonl --output runs/v2 --prompt-version v2 --stage all
+.venv_blackwell/bin/python -m experiments.run_datahub_pilot --data data/real_v2.jsonl --output runs/v2 --prompt-version v2 --stage all
 ```
 
 The v2 runner also exports per-example diagnostics and an unlabelled semantic-audit CSV. The original `data/real.jsonl` and its archived results remain immutable.
@@ -94,14 +94,14 @@ The v2 runner also exports per-example diagnostics and an unlabelled semantic-au
 The exploratory sparse-editor runner evaluates **dev only**, since the v2 test has been viewed. On the working DataHub Blackwell environment, run both model conditions with separate output directories:
 
 ```bash
-.venv_blackwell/bin/python run_sparse_pilot.py --backend seq2seq --model google/flan-t5-large --output runs/sparse_flan_large --stage all
-.venv_blackwell/bin/python run_sparse_pilot.py --backend causal --model Qwen/Qwen2.5-1.5B-Instruct --output runs/sparse_qwen_1p5b --stage all
+.venv_blackwell/bin/python -m experiments.run_sparse_pilot --backend seq2seq --model google/flan-t5-large --output runs/sparse_flan_large --stage all
+.venv_blackwell/bin/python -m experiments.run_sparse_pilot --backend causal --model Qwen/Qwen2.5-1.5B-Instruct --output runs/sparse_qwen_1p5b --stage all
 ```
 
 The sparse pilot results are analyzed in [results/sparse_15c6e2f/ANALYSIS.md](../results/sparse_15c6e2f/ANALYSIS.md). To isolate replacement generation from failed location prediction, a **diagnostic only** FLAN-T5 run supplies the gold target-derived edit location on dev. Its scores have target-location leakage and are not deployable accuracy:
 
 ```bash
-.venv_blackwell/bin/python run_oracle_infill_pilot.py --output runs/oracle_flan_large --stage all
+.venv_blackwell/bin/python -m experiments.run_oracle_infill_pilot --output runs/oracle_flan_large --stage all
 ```
 
 The [FLAN oracle results](../results/oracle_flan_8007a70/ANALYSIS.md) show 0/9 exact dev replacements. A matched Qwen causal condition is available via `run_oracle_infill_pilot.py --backend causal --model Qwen/Qwen2.5-1.5B-Instruct --output runs/oracle_qwen_1p5b --stage all`; it remains a target-location-leaking diagnostic.
@@ -117,12 +117,12 @@ The retrieval runner builds fixed pools with same-version distractors, evaluates
 Individual commands remain available:
 
 ```bash
-python train_generator.py --data data/real.jsonl --output runs/sft --model Qwen/Qwen2.5-1.5B-Instruct
-python evaluate_generator.py --data data/real.jsonl --split dev --template-only --output runs/template_dev.jsonl
-python evaluate_generator.py --data data/real.jsonl --split dev --model Qwen/Qwen2.5-1.5B-Instruct --output runs/prompt_dev.jsonl
-python evaluate_generator.py --data data/real.jsonl --split dev --model Qwen/Qwen2.5-1.5B-Instruct --adapter runs/sft/adapter --output runs/sft_dev.jsonl
-python evaluate_generator.py --data data/real.jsonl --split dev --model Qwen/Qwen2.5-1.5B-Instruct --num-candidates 4 --filter --output runs/prompt_filter_dev.jsonl
-python evaluate_generator.py --data data/real.jsonl --split dev --model Qwen/Qwen2.5-1.5B-Instruct --adapter runs/sft/adapter --num-candidates 4 --filter --output runs/sft_filter_dev.jsonl
+python -m experiments.train_generator --data data/real.jsonl --output runs/sft --model Qwen/Qwen2.5-1.5B-Instruct
+python -m experiments.evaluate_generator --data data/real.jsonl --split dev --template-only --output runs/template_dev.jsonl
+python -m experiments.evaluate_generator --data data/real.jsonl --split dev --model Qwen/Qwen2.5-1.5B-Instruct --output runs/prompt_dev.jsonl
+python -m experiments.evaluate_generator --data data/real.jsonl --split dev --model Qwen/Qwen2.5-1.5B-Instruct --adapter runs/sft/adapter --output runs/sft_dev.jsonl
+python -m experiments.evaluate_generator --data data/real.jsonl --split dev --model Qwen/Qwen2.5-1.5B-Instruct --num-candidates 4 --filter --output runs/prompt_filter_dev.jsonl
+python -m experiments.evaluate_generator --data data/real.jsonl --split dev --model Qwen/Qwen2.5-1.5B-Instruct --adapter runs/sft/adapter --num-candidates 4 --filter --output runs/sft_filter_dev.jsonl
 ```
 
 Each prediction file includes all candidates and selected output; its `.summary.json` reports exact match, selected string-check rate, and string pass@N by answer relation and edit type. Greedy comparisons use one candidate; filter comparisons use the same four-attempt budget. String pass@N is **not** semantic validity.
@@ -132,15 +132,15 @@ Each prediction file includes all candidates and selected output; its `.summary.
 Sample candidates only from the **train split**, including ones the string checks accept and reject. Annotate every candidate's actual fact, scope, preservation, and fluency:
 
 ```bash
-python evaluate_generator.py --data data/real.jsonl --split train --adapter runs/sft/adapter --num-candidates 4 --output runs/sft_train_candidates.jsonl
-python export_audit.py --data data/real.jsonl --predictions runs/sft_train_candidates.jsonl --output data/sft_train_audit.csv
+python -m experiments.evaluate_generator --data data/real.jsonl --split train --adapter runs/sft/adapter --num-candidates 4 --output runs/sft_train_candidates.jsonl
+python -m experiments.export_audit --data data/real.jsonl --predictions runs/sft_train_candidates.jsonl --output data/sft_train_audit.csv
 ```
 
 Fill `human_valid` in the CSV with `true` or `false` after independent review. Do not infer it from `passes_string_checks`. Then:
 
 ```bash
-python prepare_preferences.py --data data/real.jsonl --audit data/sft_train_audit.csv --output data/train_preferences.jsonl
-python train_dpo.py --pairs data/train_preferences.jsonl --sft-adapter runs/sft/adapter --output runs/dpo
+python -m experiments.prepare_preferences --data data/real.jsonl --audit data/sft_train_audit.csv --output data/train_preferences.jsonl
+python -m experiments.train_dpo --pairs data/train_preferences.jsonl --sft-adapter runs/sft/adapter --output runs/dpo
 ```
 
 The preference builder requires train-only, real rows and pairs completions under the same prompt, with a simple length-ratio guard. DPO is optional until enough trustworthy positive/negative pairs exist. Evaluate its adapter on the frozen dev/test split using the same `evaluate_generator.py` command.
@@ -150,9 +150,9 @@ The preference builder requires train-only, real rows and pairs completions unde
 `retrieval_eval.py` consumes a fixed JSONL candidate pool: each query has `id`, `group`, `query`, `requested_version`, and `candidates` with `doc_id`, `text`, `version`, `relevant`. Compare `bm25`, `version_bm25`, `reranker`, and `version_reranker` on exactly that pool. It reports MRR@k, Recall@k, top-1 relevance, wrong-version rate, and result coverage. `make_retrieval_benchmark.py` builds a **two-document sanity check** from audited rows; it is not a final benchmark because exact version filtering can solve it by construction.
 
 ```bash
-python make_retrieval_benchmark.py --data data/flask_pilot_audited.jsonl --split dev --output runs/flask_pair.jsonl
-python retrieval_eval.py --benchmark runs/flask_pair.jsonl --method bm25 --output runs/flask_bm25.json
-python retrieval_eval.py --benchmark runs/flask_pair.jsonl --method version_bm25 --output runs/flask_version_bm25.json
+python -m experiments.make_retrieval_benchmark --data data/flask_pilot_audited.jsonl --split dev --output runs/flask_pair.jsonl
+python -m experiments.retrieval_eval --benchmark runs/flask_pair.jsonl --method bm25 --output runs/flask_bm25.json
+python -m experiments.retrieval_eval --benchmark runs/flask_pair.jsonl --method version_bm25 --output runs/flask_version_bm25.json
 ```
 
 For a genuine downstream data-utility study, curate same-version distractors and hold-out real revisions. `make_reranker_pairs.py` builds labeled training examples from real train/dev revisions and optionally human-audited generated candidates. `train_reranker.py` trains a fixed MiniLM cross-encoder with binary relevance loss. Keep its backbone, training budget, candidate pool, metadata, and generated-example count equal across augmentation methods. `COLAB_RUNBOOK.md` gives the commands.

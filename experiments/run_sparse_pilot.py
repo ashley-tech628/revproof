@@ -14,7 +14,7 @@ from revproof_data import read_records
 
 
 def run(root, log, name, script, *args):
-    command = [sys.executable, str(root / script), *map(str, args)]
+    command = [sys.executable, "-m", f"experiments.{Path(script).stem}", *map(str, args)]
     print("\n$", " ".join(command), flush=True)
     started = datetime.now(timezone.utc).isoformat()
     result = subprocess.run(command, cwd=root)
@@ -42,7 +42,7 @@ def main():
     ap.add_argument("--max-target-length", type=int, default=384)
     ap.add_argument("--max-new-tokens", type=int, default=384)
     args = ap.parse_args()
-    root = Path(__file__).parent
+    root = Path(__file__).resolve().parents[1]
     data = (root / args.data).resolve()
     rows = read_records(data)
     if any(r["source_type"] != "real" or r.get("prompt_version") != "v2_fact_card"

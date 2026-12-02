@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$HOME/revproof"
 py=.venv_blackwell/bin/python
-"$py" -m unittest test_audit_v29b_failures -q
+"$py" -m unittest tests.test_audit_v29b_failures -q
 "$py" -u -m span_editor.audit_v29b_failures \
   --data data/fruit/span_v2/span_dev_v2.jsonl \
   --split research/v25_frozen_development_split.json \

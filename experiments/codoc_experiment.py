@@ -117,7 +117,7 @@ def main():
     from peft import LoraConfig, PeftModel, get_peft_model, prepare_model_for_kbit_training
     from transformers import (AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig,
                               Trainer, TrainingArguments, set_seed)
-    from train_sparse_editor import collate
+    from experiments.train_sparse_editor import collate
 
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA required")

@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "span_editor/select_multiloc_v38.py",
     "span_editor/evaluate_multiloc_v38.py",
-    "test_multiloc_v38.py",
+    "tests/__init__.py",
+    "tests/test_multiloc_v38.py",
     "tools/run_v38_multiloc_datahub.sh",
     "research/v38_multiloc_pilot.md",
 )

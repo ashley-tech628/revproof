@@ -15,7 +15,7 @@ from revproof_data import read_records
 
 
 def run(root, log, name, script, *args):
-    command = [sys.executable, str(root / script), *map(str, args)]
+    command = [sys.executable, "-m", f"experiments.{Path(script).stem}", *map(str, args)]
     print("\n$", " ".join(command), flush=True)
     started = datetime.now(timezone.utc).isoformat()
     result = subprocess.run(command, cwd=root)
@@ -41,7 +41,7 @@ def main():
     args = ap.parse_args()
     if args.candidate_budget < 2:
         ap.error("candidate-budget must be at least 2")
-    root = Path(__file__).parent
+    root = Path(__file__).resolve().parents[1]
     data = (root / args.data).resolve()
     rows = read_records(data)
     if any(r["source_type"] != "real" for r in rows):

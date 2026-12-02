@@ -1,6 +1,6 @@
 import unittest
 
-from evaluate_fruit_local import edit_content_f1, score
+from experiments.evaluate_fruit_local import edit_content_f1, score
 from fruit_data import normalize_fruit
 from fruit_local import extract, prompt, reconstruct
 

@@ -8,7 +8,7 @@ export TRITON_DEFAULT_FP_FUSION=1
 py=.venv_blackwell/bin/python
 adapter=runs/focused_v17_datahub_5k/adapter
 test -s "$adapter/adapter_config.json"
-"$py" -m unittest test_focused_v17 test_locator_v16 -q
+"$py" -m unittest tests.test_focused_v17 tests.test_locator_v16 -q
 
 for order in v2 v16; do
   out="runs/focused_v17_datahub_5k_${order}first_seen100"

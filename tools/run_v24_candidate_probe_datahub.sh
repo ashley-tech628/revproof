@@ -17,7 +17,7 @@ for file in "$proposals" "$manifest" \
     runs/locator_v16_colab_seen100_strict/predictions.jsonl; do
     test -s "$file" || { echo "Missing required file: $file" >&2; exit 2; }
 done
-"$py" -m unittest test_probe_candidates_v24 -q
+"$py" -m unittest tests.test_probe_candidates_v24 -q
 "$py" -u -m span_editor.probe_candidates_v24 \
     --v2-train data/fruit/span_v2/span_train_v2.jsonl \
     --v2-dev data/fruit/span_v2/span_dev_v2.jsonl \

@@ -17,7 +17,7 @@ out=runs/qwen14_v21_baseline_validation300
 for file in "$data" "$split" "$seen" "$selector/config.json" "$v2/config.json"; do
     test -s "$file" || { echo "Missing required file: $file" >&2; exit 2; }
 done
-"$py" -m unittest test_generator_v26 test_locator_v25 -q
+"$py" -m unittest tests.test_generator_v26 tests.test_locator_v25 -q
 
 ready_adapter() {
     test -s "$(dirname "$1")/protocol.json" &&

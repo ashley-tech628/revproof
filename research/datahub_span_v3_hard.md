@@ -24,7 +24,7 @@ code and this runbook, not model weights or publisher data.
 ```bash
 cd ~/revproof
 unzip -o ~/revproof_span_v3_hard.zip -d ~/revproof
-.venv_blackwell/bin/python -m unittest test_span_editor_v3.py -v
+.venv_blackwell/bin/python -m unittest tests.test_span_editor_v3 -v
 test -s runs/span_selector_v2/model/config.json
 test -s runs/span_locator_v2/model/config.json
 test -s runs/span_boundary_v3/model/config.json

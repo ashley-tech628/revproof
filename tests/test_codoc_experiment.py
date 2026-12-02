@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from codoc_experiment import assess, project_split, target
+from experiments.codoc_experiment import assess, project_split, target
 
 
 class CoDocExperimentTest(unittest.TestCase):

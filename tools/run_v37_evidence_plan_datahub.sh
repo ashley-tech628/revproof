@@ -10,7 +10,7 @@ test -s runs/span_v2_next100/predictions.jsonl
 test -s runs/qwen14_v21_baseline_validation300/predictions.jsonl
 test -s runs/qwen14_v21_baseline_validation300/protocol.json
 
-"$python_bin" -m unittest test_evidence_plan_v37 -q
+"$python_bin" -m unittest tests.test_evidence_plan_v37 -q
 "$python_bin" -u -m span_editor.evaluate_evidence_plan_v37 \
   --data data/fruit/span_v2/span_dev_v2.jsonl \
   --split research/v25_frozen_development_split.json \

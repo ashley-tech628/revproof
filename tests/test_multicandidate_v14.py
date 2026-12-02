@@ -4,7 +4,7 @@ from span_editor.evaluate_multicandidate_v14 import (
     choose_outputs, exact_splice_reachable, judge_messages, parse_choice,
     proposals_from_attempts)
 from span_editor.focused_v13 import answer, view_for
-from test_focused_v13 import sample
+from tests.test_focused_v13 import sample
 
 
 class MultiCandidateV14Test(unittest.TestCase):

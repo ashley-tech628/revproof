@@ -7,7 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "span_editor/probe_checkpoint_v42.py",
     "tools/run_v42_checkpoint_probe_datahub.sh",
-    "test_checkpoint_probe_v42.py",
+    "tests/__init__.py",
+    "tests/test_checkpoint_probe_v42.py",
 )
 
 

@@ -17,7 +17,7 @@ weights or FRUIT publisher data.
 cd ~/revproof
 unzip -o ~/revproof_span_v2.zip -d ~/revproof
 test -x .venv_blackwell/bin/python
-.venv_blackwell/bin/python -m unittest test_span_editor.py test_span_editor_v2.py -v
+.venv_blackwell/bin/python -m unittest tests.test_span_editor tests.test_span_editor_v2 -v
 nvidia-smi
 df -h . /tmp
 mkdir -p runs data/fruit
